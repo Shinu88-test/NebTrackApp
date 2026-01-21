@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TestForm.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TrackingInfoApp</a> &gt; <a href="index.source.html" class="el_package">com.pages</a> &gt; <span class="el_source">TestForm.java</span></div><h1>TestForm.java</h1><pre class="source lang-java linenums">package com.pages;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Random;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import com.base.Base;
+
+public class TestForm {
+		
+<span class="fc" id="L17">By PageTitle = By.xpath(&quot;//h2[@id=\&quot;appTitle\&quot;]&quot;);</span>
+<span class="fc" id="L18">By ConfirmPage = By.xpath(&quot;//h3[@id=\&quot;page2Title\&quot;]&quot;);</span>
+<span class="fc" id="L19">By SuccessPage = By.xpath(&quot;//h3[@id=\&quot;page3Title\&quot;]&quot;);</span>
+<span class="fc" id="L20">By FullName = By.xpath(&quot;//input[@id=\&quot;fullName\&quot;]&quot;);</span>
+<span class="fc" id="L21">By Email = By.xpath(&quot;//input[@id=\&quot;email\&quot;]&quot;);</span>
+<span class="fc" id="L22">By Age= By.xpath(&quot;//input[@id=\&quot;age\&quot;]&quot;);</span>
+<span class="fc" id="L23">By Country = By.xpath(&quot;//select[@id=\&quot;country\&quot;]&quot;);</span>
+<span class="fc" id="L24">By Phone = By.xpath(&quot;//input[@id=\&quot;phone\&quot;]&quot;);</span>
+<span class="fc" id="L25">By NextBtn = By.xpath(&quot;//button[@id=\&quot;btnNext\&quot;]&quot;);</span>
+<span class="fc" id="L26">By Termschkbox = By.xpath(&quot;//input[@id=\&quot;terms\&quot;]&quot;);</span>
+<span class="fc" id="L27">By Submit = By.xpath(&quot;//button[@id=\&quot;btnSubmit\&quot;]&quot;);</span>
+<span class="fc" id="L28">By Back = By.xpath(&quot;//button[@id=\&quot;btnBack\&quot;]&quot;);</span>
+<span class="fc" id="L29">By Finaldata = By.xpath(&quot;//div[@id=\&quot;finalData\&quot;]&quot;);</span>
+<span class="fc" id="L30">By ResetBtn = By.xpath(&quot;//button[@id=\&quot;btnReset\&quot;]&quot;);</span>
+<span class="fc" id="L31">By errorMsg = By.id(&quot;page1Error&quot;);</span>
+
+//WebDriver instances
+//private WebDriver driver;
+private WebDriverWait wait;
+
+//Constructor - Initialize WebDriver and Wait
+
+<span class="fc" id="L39">public TestForm() {</span>
+   
+<span class="fc" id="L41">     this.wait = new WebDriverWait(Base.getDriver(), Duration.ofSeconds(30));</span>
+<span class="fc" id="L42">}</span>
+
+
+
+
+
+public String getPageTitle() {
+<span class="nc" id="L49">    return Base.getDriver().findElement(PageTitle).getText();</span>
+}
+
+public void enterFullName(String name) {
+<span class="fc" id="L53">	Base.getDriver().findElement(FullName).sendKeys(name);</span>
+<span class="fc" id="L54">}</span>
+public void clearFullName() {
+<span class="fc" id="L56">	Base.getDriver().findElement(FullName).clear();</span>
+<span class="fc" id="L57">}</span>
+
+public void enterEmail(String email) {
+<span class="fc" id="L60">	Base.getDriver().findElement(Email).sendKeys(email);</span>
+<span class="fc" id="L61">}</span>
+public void clearEmail() {
+<span class="fc" id="L63">	Base.getDriver().findElement(Email).clear();</span>
+<span class="fc" id="L64">}</span>
+
+public void enterAge(String age) {
+<span class="fc" id="L67">	Base.getDriver().findElement(Age).sendKeys(age);</span>
+<span class="fc" id="L68">}</span>
+public void clearAge() {
+<span class="fc" id="L70">	Base.getDriver().findElement(Age).clear();</span>
+<span class="fc" id="L71">}</span>
+public void selectCountry() {
+<span class="fc" id="L73">	Select select = new Select(Base.getDriver().findElement(Country));</span>
+<span class="fc" id="L74">	List&lt;WebElement&gt; options = select.getOptions();</span>
+
+	    // Ignore first option if it's placeholder like &quot;Select Country&quot;
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">	    int startIndex = options.get(0).getText().contains(&quot;Select&quot;) ? 1 : 0;</span>
+
+<span class="fc" id="L79">	    Random random = new Random();</span>
+<span class="fc" id="L80">	    int randomIndex = random.nextInt(options.size() - startIndex) + startIndex;</span>
+
+<span class="fc" id="L82">	    select.selectByIndex(randomIndex);</span>
+<span class="fc" id="L83">}</span>
+
+public void enterPhone(String phone) {
+<span class="fc" id="L86">	Base.getDriver().findElement(Phone).sendKeys(phone);</span>
+<span class="fc" id="L87">}</span>
+
+public void clearPhone() {
+<span class="fc" id="L90">	Base.getDriver().findElement(Phone).clear();</span>
+<span class="fc" id="L91">}</span>
+public void clickNext() {
+<span class="fc" id="L93">	Base.getDriver().findElement(NextBtn).click();</span>
+<span class="fc" id="L94">}</span>
+
+public boolean isTermsDisplayed() {
+<span class="fc" id="L97">    return Base.getDriver().findElement(Termschkbox).isDisplayed();</span>
+}
+public void checkTerms() {
+<span class="fc" id="L100">	Base.getDriver().findElement(Termschkbox).click();</span>
+<span class="fc" id="L101">}</span>
+
+public void clickSubmit() {
+<span class="fc" id="L104">	Base.getDriver().findElement(Submit).click();</span>
+<span class="fc" id="L105">}</span>
+
+public void clickBack() {
+<span class="nc" id="L108">	Base.getDriver().findElement(Back).click();</span>
+<span class="nc" id="L109">}</span>
+
+public String getConfirmPageTitle() {
+<span class="nc" id="L112">    return Base.getDriver().findElement(ConfirmPage).getText();</span>
+}
+
+public String getSuccessPageTitle() {
+<span class="fc" id="L116">    return Base.getDriver().findElement(SuccessPage).getText();</span>
+}
+
+public String getFinalData() {
+<span class="nc" id="L120">    return Base.getDriver().findElement(Finaldata).getText();</span>
+}
+
+public void clickReset() {
+<span class="nc" id="L124">	 Base.getDriver().findElement(ResetBtn).click();</span>
+<span class="nc" id="L125">}</span>
+public String getErrorMsg() {
+<span class="fc" id="L127">    return Base.getDriver().findElement(errorMsg).getText();</span>
+}	
+}
+
+
+
+
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

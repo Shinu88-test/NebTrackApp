@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="2" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-01-21T22:44:51 GST" name="AutomationSuite" finished-at="2026-01-21T22:45:03 GST" duration-ms="11235">
+    <groups>
+      <group name="ui">
+        <method signature="HomeTest.validateUIData()[pri:0, instance:com.pagetest.HomeTest@4c2bb6e0]" name="validateUIData" class="com.pagetest.HomeTest"/>
+        <method signature="TestFormTest.validateFormRequiredFields()[pri:0, instance:com.pagetest.TestFormTest@2f666ebb]" name="validateFormRequiredFields" class="com.pagetest.TestFormTest"/>
+      </group> <!-- ui -->
+      <group name="api">
+        <method signature="TrackingInfoTest.validateTrackingInforesp()[pri:0, instance:com.api.trackinginfotest.TrackingInfoTest@329dbdbf]" name="validateTrackingInforesp" class="com.api.trackinginfotest.TrackingInfoTest"/>
+      </group> <!-- api -->
+    </groups>
+    <test started-at="2026-01-21T22:44:51 GST" name="API Tests" finished-at="2026-01-21T22:44:59 GST" duration-ms="7812">
+      <class name="com.api.trackinginfotest.TrackingInfoTest">
+        <test-method signature="validateTrackingInforesp()[pri:0, instance:com.api.trackinginfotest.TrackingInfoTest@329dbdbf]" started-at="2026-01-21T22:44:51 GST" name="validateTrackingInforesp" finished-at="2026-01-21T22:44:59 GST" duration-ms="7755" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateTrackingInforesp -->
+      </class> <!-- com.api.trackinginfotest.TrackingInfoTest -->
+    </test> <!-- API Tests -->
+    <test started-at="2026-01-21T22:44:51 GST" name="UI Tests" finished-at="2026-01-21T22:45:03 GST" duration-ms="11235">
+      <class name="com.pagetest.HomeTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:com.pagetest.HomeTest@4c2bb6e0]" started-at="2026-01-21T22:44:51 GST" name="setup" finished-at="2026-01-21T22:44:54 GST" duration-ms="2588" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="validateUIData()[pri:0, instance:com.pagetest.HomeTest@4c2bb6e0]" started-at="2026-01-21T22:44:54 GST" name="validateUIData" description="Validate UI data matches API data" finished-at="2026-01-21T22:44:57 GST" duration-ms="3501" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[UI and API data mismatch!]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: UI and API data mismatch!
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.assertEquals(Assert.java:2051)
+at com.pagetest.HomeTest.validateUIData(HomeTest.java:56)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner$SuiteWorker.run(SuiteRunner.java:463)
+at org.testng.internal.thread.ThreadUtil.lambda$execute$0(ThreadUtil.java:64)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+at java.base/java.lang.Thread.run(Thread.java:1583)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateUIData -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.pagetest.HomeTest@4c2bb6e0]" started-at="2026-01-21T22:44:58 GST" name="tearDown" finished-at="2026-01-21T22:44:58 GST" duration-ms="370" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.pagetest.HomeTest -->
+      <class name="com.pagetest.TestFormTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:com.pagetest.TestFormTest@2f666ebb]" started-at="2026-01-21T22:44:58 GST" name="setup" finished-at="2026-01-21T22:44:59 GST" duration-ms="1213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="validateFormRequiredFields()[pri:0, instance:com.pagetest.TestFormTest@2f666ebb]" started-at="2026-01-21T22:44:59 GST" name="validateFormRequiredFields" finished-at="2026-01-21T22:45:02 GST" duration-ms="2747" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateFormRequiredFields -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.pagetest.TestFormTest@2f666ebb]" started-at="2026-01-21T22:45:02 GST" name="tearDown" finished-at="2026-01-21T22:45:03 GST" duration-ms="274" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.pagetest.TestFormTest -->
+    </test> <!-- UI Tests -->
+  </suite> <!-- AutomationSuite -->
+</testng-results>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ExtentReport.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TrackingInfoApp</a> &gt; <a href="index.source.html" class="el_package">utils</a> &gt; <span class="el_source">ExtentReport.java</span></div><h1>ExtentReport.java</h1><pre class="source lang-java linenums">package utils;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+
+<span class="nc" id="L13">public class ExtentReport {</span>
+	
+	    private static ExtentReports extentReports; // UI of the report
+//	    public static ExtentSparkReporter htmlReporter; // populate common info on the report
+//	    public static ExtentTest test; // creating testcase entries in the report and update status of the test methods
+
+	  
+	    public static ExtentReports getExtentReports() {
+<span class="nc bnc" id="L21" title="All 2 branches missed.">	    	 if (extentReports == null) {</span>
+<span class="nc" id="L22">	    		String timeStamp = new SimpleDateFormat(&quot;yyyyMMdd_HHmmss&quot;).format(new Date());</span>
+<span class="nc" id="L23">	    		ExtentSparkReporter spark = new ExtentSparkReporter(&quot;test-output/ExtentReport_&quot; + timeStamp + &quot;.html&quot;);</span>
+	         
+<span class="nc" id="L25">	            spark.config().setDocumentTitle(&quot;Automation Report&quot;); //Title of the report</span>
+<span class="nc" id="L26">	            spark.config().setReportName(&quot;Functional Test Execution Summary&quot;);</span>
+	            
+<span class="nc" id="L28">	            extentReports = new ExtentReports();         </span>
+<span class="nc" id="L29">	            extentReports.attachReporter(spark);</span>
+	            
+<span class="nc" id="L31">	            extentReports.setSystemInfo(&quot;Tester&quot;, &quot;Shinshinu&quot;);</span>
+<span class="nc" id="L32">	            extentReports.setSystemInfo(&quot;Environment&quot;, &quot;DEV&quot;);</span>
+<span class="nc" id="L33">	            extentReports.setSystemInfo(&quot;Browser name&quot;, &quot;Chrome&quot;);</span>
+	          
+	        }
+<span class="nc" id="L36">	        return extentReports;</span>
+	    }
+
+
+}
+	    
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
